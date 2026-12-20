@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Seni Çok Seviyorum Karıcım ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(circle at top, #fff9f5, #fceee9 55%, #f5dce0);
+  overflow-x: hidden;
+  padding: 25px 16px 40px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  bottom: -30px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(.7); opacity: 0; }
+  20%,80% { opacity: .85; }
+  100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+
+.bouquet-box {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+svg {
+  width: min(92vw, 440px);
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(138,65,78,.18));
+}
+
+.sway {
+  transform-origin: 270px 475px;
+  animation: sway 4.5s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.8deg); }
+}
+
+.stem {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: growStem 1.5s ease-out forwards;
+}
+
+@keyframes growStem {
+  to { stroke-dashoffset: 0; }
+}
+
+.bloom {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  opacity: 0;
+  animation: bloomIn 1s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+
+@keyframes bloomIn {
+  0% { transform: scale(0) rotate(-25deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.love-text {
+  margin-top: 8px;
+  font-family: 'Brush Script MT', cursive;
+  font-size: clamp(1.9rem,6vw,2.9rem);
+  color: #c24658;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp 1.2s ease-out 2.6s forwards;
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: .9rem;
+  color: #9e6b73;
+  opacity: 0;
+  animation: fadeUp 1s ease-out 3.2s forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MÜZİK */
+
+.our-song {
+  position: relative;
+  z-index: 3;
+  width: min(92vw,390px);
+  margin-top: 25px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(255,255,255,.82);
+  border: 1px solid white;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(150,100,130,.16);
+}
+
+.song-title {
+  font-size: 23px;
+  font-weight: bold;
+  color: #c24658;
+  margin-bottom: 7px;
+}
+
+.our-song p {
+  color: #80536a;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.our-song iframe {
+  width: 100%;
+  height: 220px;
+  border: none;
+  border-radius: 13px;
+}
+
+.song-note {
+  margin-top: 14px;
+  color: #a66b7b;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* AŞK MEKTUBU */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(60,25,35,.5);
+  display: none;
+  place-items: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+.modal.open {
+  display: grid;
+}
+
+.card {
+  background: #fffdf9;
+  border: 2px solid #f0cfd4;
+  border-radius: 20px;
+  max-width: 360px;
+  width: 100%;
+  padding: 26px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,.2);
+}
+
+.card h2 {
+  color: #c24658;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #5c4347;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.card button {
+  background: #e06d7a;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="bouquet-box" id="bouquetBox">
+
+<svg viewBox="0 0 540 550" xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+<linearGradient id="wrapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#fff4e4"/>
+<stop offset="100%" stop-color="#e3c8a4"/>
+</linearGradient>
+
+<radialGradient id="centerGrad" cx="40%" cy="35%" r="65%">
+<stop offset="0%" stop-color="#ffea75"/>
+<stop offset="100%" stop-color="#e59a00"/>
+</radialGradient>
+</defs>
+
+<g class="sway">
+
+<polygon points="140,310 400,310 315,530 225,530" fill="#e8c3bd"/>
+
+<g id="stems"></g>
+<g id="flowers"></g>
+
+<path d="M125,305 L270,540 L415,305 Q340,350 270,335 Q200,350 125,305 Z"
+fill="url(#wrapGrad)" stroke="#c7a77b" stroke-width="2"/>
+
+<path d="M222,450 Q270,470 318,450 L312,477 Q270,493 228,477 Z" fill="#e06d7a"/>
+
+<path d="M265,469 L245,520 L263,511 L273,525 L276,471 Z" fill="#c95563"/>
+
+<path d="M277,471 L305,517 L314,502 L327,511 L286,469 Z" fill="#e06d7a"/>
+
+<circle cx="270" cy="467" r="11" fill="#f0838f"/>
+
+</g>
+</svg>
+
+<div class="love-text">Seni çokkkk seviyorum karıcım ❤️</div>
+<div class="hint">💌 Notu okumak için bukete dokun</div>
+
+</div>
+
+<!-- BİZİM ŞARKIMIZ -->
+
+<div class="our-song">
+
+<div class="song-title">❤️ Bizim Şarkımız ❤️</div>
+
+<p>Şebnem Ferah – Yağmurlar</p>
+
+<iframe
+src="https://www.youtube.com/embed/58YMgJIaT8w?autoplay=1&playsinline=1&rel=0"
+title="Şebnem Ferah - Yağmurlar"
+referrerpolicy="strict-origin-when-cross-origin"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+<div class="song-note">
+Her yağmurda, her şarkıda, her anımda sen... ❤️
+</div>
+
+</div>
+
+<!-- MEKTUP -->
+
+<div class="modal" id="modal">
+
+<div class="card">
+<h2>Canım Karıcım ❤️</h2>
+
+<p>
+Hayatıma girdiğin günden beri her anımı bu papatyalar gibi
+güzelleştiriyorsun. İyi ki varsın, iyi ki benimsin.
+Seni her şeyden çok seviyorum! 🌼
+</p>
+
+<button id="closeBtn">Kapat</button>
+</div>
+
+</div>
+
+<script>
+
+const ns = "http://www.w3.org/2000/svg";
+
+const stemsEl = document.getElementById("stems");
+const flowersEl = document.getElementById("flowers");
+
+const list = [
+{x:270,y:130,s:1.05,d:.2},
+{x:190,y:165,s:.92,d:.4},
+{x:350,y:165,s:.92,d:.5},
+{x:135,y:235,s:.85,d:.7},
+{x:405,y:235,s:.85,d:.8},
+{x:225,y:225,s:.92,d:1},
+{x:315,y:225,s:.92,d:1.1},
+{x:185,y:285,s:.82,d:1.3},
+{x:355,y:285,s:.82,d:1.4},
+{x:270,y:275,s:.95,d:1.5}
+];
+
+function addEl(tag,attrs,parent) {
+  const el = document.createElementNS(ns,tag);
+  for(const k in attrs) el.setAttribute(k,attrs[k]);
+  parent.appendChild(el);
+  return el;
+}
+
+list.forEach(f => {
+
+  const cx = 270 + (f.x-270)*.45;
+  const cy = (f.y+470)*.52;
+
+  addEl("path",{
+    d:`M270,470 Q${cx},${cy} ${f.x},${f.y}`,
+    fill:"none",
+    stroke:"#488f47",
+    "stroke-width":7.5*f.s,
+    "stroke-linecap":"round",
+    class:"stem",
+    style:`animation-delay:${f.d}s`
+  },stemsEl);
+
+  const wrap = addEl("g",{
+    transform:`translate(${f.x},${f.y}) scale(${f.s})`
+  },flowersEl);
+
+  const bloom = addEl("g",{
+    class:"bloom",
+    style:`animation-delay:${f.d+.9}s`
+  },wrap);
+
+  for(let i=0;i<12;i++) {
+    addEl("ellipse",{
+      cx:0,
+      cy:-33,
+      rx:11,
+      ry:26,
+      fill:i%2===0?"#ffffff":"#f7f5ef",
+      stroke:"#e5e0d5",
+      "stroke-width":1.2,
+      transform:`rotate(${i*30})`
+    },bloom);
+  }
+
+  addEl("circle",{
+    cx:0,
+    cy:0,
+    r:17,
+    fill:"url(#centerGrad)"
+  },bloom);
+
+});
+
+// UÇUŞAN KALPLER
+
+const pBox = document.getElementById("particles");
+const icons = ["❤️","🌼","✨","💕"];
+
+for(let i=0;i<20;i++) {
+  const s = document.createElement("span");
+  s.className = "particle";
+  s.textContent = icons[i%icons.length];
+  s.style.left = Math.random()*100+"vw";
+  s.style.fontSize = (15+Math.random()*14)+"px";
+  s.style.animationDuration = (7+Math.random()*7)+"s";
+  s.style.animationDelay = (Math.random()*5)+"s";
+  pBox.appendChild(s);
+}
+
+// MEKTUP
+
+const modal = document.getElementById("modal");
+
+document.getElementById("bouquetBox").onclick = () => {
+  modal.classList.add("open");
+};
+
+document.getElementById("closeBtn").onclick = () => {
+  modal.classList.remove("open");
+};
+
+modal.onclick = e => {
+  if(e.target===modal) modal.classList.remove("open");
+};
+
+</script>
+
+</body>
+</html>
